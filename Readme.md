@@ -1,98 +1,81 @@
 # Multi-Stack Production Checklist
 
-A visual engineering checklist system for modern software projects.
+A reusable visual checklist system for production-hardening any software project.
 
-Designed for:
-- AI-assisted development
-- vibe coding
-- frontend projects
-- backend systems
-- mobile apps
-- cloud infrastructure
-- production hardening
+Designed for AI-assisted development, vibe coding, and production engineering.
 
 ---
 
-# Vision
+## Project Structure
 
-This project is not just for Next.js.
+```
+project/
+│
+├── index.html          ← Main entry point (Tailwind via CDN)
+├── styles/
+│   └── main.css        ← Custom CSS overrides
+├── assets/             ← Static assets (icons, images)
+├── data/               ← Template definitions (one file per stack)
+│   ├── colors.js       ← Color scheme configuration
+│   ├── nextjs.js       ← Next.js production checklist
+│   ├── react.js        ← React production checklist
+│   └── templates.js    ← Template registry (imports all templates)
+├── js/                 ← Application modules
+│   ├── store.js        ← localStorage persistence + project CRUD
+│   ├── renderer.js     ← Card & section HTML rendering
+│   ├── ui.js           ← UI components (modal, project bar)
+│   └── main.js         ← Entry point (wires modules together)
+└── Readme.md
+```
 
-The goal is to create a reusable checklist platform for multiple technologies and engineering domains.
+## How to Add a New Template
 
-Future support includes:
+1. Create a file in `data/` (e.g. `vue.js`):
+
+```js
+const TEMPLATE_VUE = {
+  name: "Vue",
+  description: "Production checklist for Vue applications",
+  sections: [
+    {
+      title: "1. Project Foundation",
+      color: "zinc",
+      items: ["Item 1", "Item 2"]
+    }
+    // ...
+  ]
+};
+```
+
+2. Register it in `data/templates.js`:
+
+```js
+const TEMPLATES = { nextjs: TEMPLATE_NEXTJS, react: TEMPLATE_REACT, vue: TEMPLATE_VUE };
+```
+
+3. Add the script tag in `index.html` (before `templates.js`):
+
+```html
+<script src="./data/vue.js"></script>
+```
+
+No other changes needed — the project selector, modal, and persistence work automatically.
+
+## Available Templates
 
 - Next.js
 - React
-- Vue
-- Angular
-- Svelte
-- Node.js
-- Express
-- FastAPI
-- Django
-- Laravel
-- ASP.NET
-- Spring Boot
-- Flutter
-- React Native
-- Docker
-- Kubernetes
-- AWS
-- PostgreSQL
-- MongoDB
-- Redis
-- AI/LLM applications
-- DevOps pipelines
-- System design reviews
-- Security audits
 
----
+## How It Works
 
-# Why This Exists
+- Each project is stored in `localStorage` with its own checklist state
+- Switch between projects via the dropdown
+- Create new projects from any template
+- Checkbox and section states persist automatically
+- Delete projects when they're no longer needed
 
-AI-generated projects often fail because developers:
-- skip architecture
-- ignore scalability
-- miss security boundaries
-- trust generated code blindly
-- deploy unfinished systems
+## Stack
 
-This project creates structured engineering validation checklists to reduce those failures.
-
----
-
-# Features
-
-- Visual checklist interface
-- Multi-stack architecture
-- Separate content system
-- Easy customization
-- Lightweight frontend
-- Responsive UI
-- Expandable categories
-- Technology-specific best practices
-- Production readiness reviews
-
----
-
-# Current Stack
-
-## Frontend
 - HTML
-- Tailwind CSS
-- Vanilla JavaScript
-
----
-
-# Project Structure
-
-```bash
-project/
-│
-├── index.html
-├── app.js
-├── content.js
-├── styles/
-├── data/
-├── assets/
-└── README.md
+- Tailwind CSS (via CDN)
+- Vanilla JavaScript (modular, no build tools)
